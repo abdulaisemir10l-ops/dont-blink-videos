@@ -16,7 +16,12 @@ General English shorts channel (@dontblinkeveryday). Topics follow what goes vir
 Take only the *format* of a trend. Skip trends that need a song, dance, real person, brand or someone else's footage, and dangerous stunts.
 
 ## Style: always the 3D look
-The owner chose this look on 2026-12-30 for **every** video. `engine3d/` draws it: painted textures, real light and shadow, blurred backgrounds, camera moves, thick ink lines and our detailed cast (`person()` in `web/paint.js`). The flat drawing in `engine/kit.py` is no longer used for pictures; its voices, sounds and timing (`Audio`) still are. three.js 0.160 comes from npm (`three.module.js` goes into `engine3d/web/`).
+The owner chose this look on 2026-12-30 for **every** video: painted textures, real light and shadow, blurred backgrounds, camera moves, thick ink lines, detailed cast.
+- `engine3d/web/engine.js`: world helpers (`mk`, `box`, `card`, `spot`, `pt`, `room`, `door`, `mountains`, `snowP`), camera (`glide`), life (`blink`, `bob`), captions, grain, vignette, `film(scenes)`. `engine3d/web/paint.js`: textures (`TEX`) and `person({who,mood,look,lid,arm})` with moods calm, smug, shock, fear, angry. Add new people to `CAST` with their own clothes and headgear.
+- `examples/whittier3d.js` is the full model episode (20 scenes). Copy its structure, never its places. A challenge is built the same way: run the game or simulation in plain code, then move 3D objects with it.
+- `engine/kit.py` now only gives voices, sounds and timing: an audio script like `examples/you_wake_up_whittier.py audio` writes `t.json` and `mix.wav`.
+- `python3 engine3d/render.py episode.js sheet` shows one frame per scene (about 20 s). `... render out.mp4` makes the video at about 4 frames a second; it is resumable, so run it with a 9 minute limit and start it again until it says it is done. After changing a scene, delete its pieces in `parts/`.
+- Traps: at distance d the picture is only about 0.5 x d wide, so keep cameras back; faces end above the captions (y 1450); card bottoms stay out of the picture; keep rooms bright enough for a phone.
 
 ## Titles and descriptions
 Never write that a video was made with AI or with the help of AI: the owner does not want it in titles, descriptions or captions. Never claim the opposite either (hand-drawn, filmed, real footage). If a video ever looks like real footage of a real person, place or event, do not publish it.
@@ -32,6 +37,7 @@ Before writing anything, look at how similar videos look on TikTok right now: op
 - Captions sit at y 1310. Keep important things between y 200 and 1250 and out of the right edge.
 
 ## Steps
+The commands in "Style" replace the flat `sheet` and `render` commands named below.
 1. `bash engine/setup.sh`
 2. Write `examples`-style `episode.py` in a work folder outside the repository. `examples/mini.py` is the smallest complete one; `examples/the_extra_stair_*.py` is the full first episode (staircase, hallway, phone, numbers).
 3. `python3 episode.py audio`, then `sheet`, and look at `sheet.png` at full size. Fix anything unreadable, overlapping or unrecognisable. Then `render`.
