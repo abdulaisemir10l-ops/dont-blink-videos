@@ -15,6 +15,12 @@ General English shorts channel (@dontblinkeveryday). Topics follow what goes vir
 
 Take only the *format* of a trend. Skip trends that need a song, dance, real person, brand or someone else's footage, and dangerous stunts.
 
+## Style: always the 3D look
+The owner chose this look on 2026-12-30 for **every** video. `engine3d/` draws it: painted textures, real light and shadow, blurred backgrounds, camera moves, thick ink lines and our detailed cast (`person()` in `web/paint.js`). The flat drawing in `engine/kit.py` is no longer used for pictures; its voices, sounds and timing (`Audio`) still are. three.js 0.160 comes from npm (`three.module.js` goes into `engine3d/web/`).
+
+## Titles and descriptions
+Never write that a video was made with AI or with the help of AI: the owner does not want it in titles, descriptions or captions. Never claim the opposite either (hand-drawn, filmed, real footage). If a video ever looks like real footage of a real person, place or event, do not publish it.
+
 ## Look at TikTok first, every time
 Before writing anything, look at how similar videos look on TikTok right now: open `https://www.tiktok.com/tag/<topic>` for 2 or 3 fitting topics in a browser, wait about 6 seconds and take screenshots of the grid, scrolled once or twice. The grid works without an account. Single video pages ask for a login or a birth date: enter nothing there and go back to the grid. Note for yourself: which pictures catch the eye, framing, colours, text on screen, characters, how titles are worded, what several creators are doing at once. For pace, length and endings, add what current articles say about the format. Then make something that feels at home beside them **and is our own**: never copy a video's story, characters, drawings, wording or sound.
 
