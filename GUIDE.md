@@ -8,8 +8,9 @@ General English shorts channel (@dontblinkeveryday). Topics follow what goes vir
 - **Never any music**: no drones, melodies, risers or stings. Only sounds that happen in the story.
 - Original stories and drawings only. No other people's clips, songs, characters, brands or real people.
 
-## Two kinds of short
+## Three kinds of short
 - **Story**: a scary story told by a narrator, 25 to 60 seconds, 60 to 120 words.
+- **You wake up** (the owner's favourite, very viral on TikTok in December 2026; the usual kind for the Story slot): the viewer wakes up in a real, strange place. 60 to 85 seconds, 15 to 22 shots of 2 to 4 seconds, second person, present tense, short sentences. Order: the split-flap board stops on the place in the first 4 seconds, a normal morning with one odd detail after another, a rule or danger that raises the stakes, "But ..." with a darker second fact, a question to the viewer, "Close your eyes. Next time, you wake up somewhere else." **Every fact must be true and found in at least 2 good sources**; list them in the commit message. Choose strange towns, islands, climates, laws of nature, buildings, jobs. Not wars, genocide, living victims, religion, politics or making fun of a people. Our own cast (square heads, thick outlines), board and wording; other channels use a globe with a knife, we never do. Example and drawing kit: `examples/you_wake_up_whittier.py`.
 - **Challenge**: something to join in with, almost wordless (one short spoken hook and one closing line), 15 to 40 seconds. Contests, races, last one standing, spot the difference, follow the cup, optical illusions, quizzes with a timer, funny mishaps with faces on things. Rules clear within 2 seconds, a result at the end, and simulations must be real runs, never faked. Example: `examples/last_ball_standing.py`.
 
 Take only the *format* of a trend. Skip trends that need a song, dance, real person, brand or someone else's footage, and dangerous stunts.
