@@ -22,3 +22,7 @@ General English shorts channel (@dontblinkeveryday). It starts with horror; othe
 4. Check the file: 1080x1920, sound and picture equally long, under 60 MB.
 5. Put the video on the branch `upload`, which only ever holds the newest video, so the repository stays small. Give each file its own name (date-slug.mp4).
 6. Add the episode to `EPISODES.md` on `main`.
+
+## What works on this channel
+Updated every Sunday from the channel's own numbers. The daily short follows this section, inside the rules above.
+- No data yet. Until there is: strong first sentence, 25 to 45 seconds, an ending that loops into the beginning.
