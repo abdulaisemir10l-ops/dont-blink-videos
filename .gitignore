@@ -1,0 +1,7 @@
+engine/tts/
+__pycache__/
+*.wav
+*.mp4
+*.png
+t.json
+!videos/*.mp4
