@@ -4,15 +4,18 @@ General English shorts channel (@dontblinkeveryday). Topics follow what goes vir
 
 ## Rules from the owner
 - Up to two shorts a day, in English, vertical 1080x1920. One of each kind below; skip one rather than post a weak one.
-- Narration: the whispering woman (default voice in `engine/kit.py`).
+- Narration: a **different voice in every video**. Pick from `VOICES` in `engine/kit.py` the one that suits the story or game, and not one used in the last 4 videos (see `EPISODES.md`). Repeat a voice only when it clearly fits better, for example a series or a returning character. Dialogue may use two voices: give a line its own voice as fifth value.
 - **Never any music**: no drones, melodies, risers or stings. Only sounds that happen in the story.
 - Original stories and drawings only. No other people's clips, songs, characters, brands or real people.
 
 ## Two kinds of short
-- **Story**: a whispered scary story, 25 to 60 seconds, 60 to 120 words.
-- **Challenge**: something to join in with, almost wordless (one short whispered hook and one closing line), 15 to 40 seconds. Contests, races, last one standing, spot the difference, follow the cup, optical illusions, quizzes with a timer, funny mishaps with faces on things. Rules clear within 2 seconds, a result at the end, and simulations must be real runs, never faked. Example: `examples/last_ball_standing.py`.
+- **Story**: a scary story told by a narrator, 25 to 60 seconds, 60 to 120 words.
+- **Challenge**: something to join in with, almost wordless (one short spoken hook and one closing line), 15 to 40 seconds. Contests, races, last one standing, spot the difference, follow the cup, optical illusions, quizzes with a timer, funny mishaps with faces on things. Rules clear within 2 seconds, a result at the end, and simulations must be real runs, never faked. Example: `examples/last_ball_standing.py`.
 
 Take only the *format* of a trend. Skip trends that need a song, dance, real person, brand or someone else's footage, and dangerous stunts.
+
+## Look at TikTok first, every time
+Before writing anything, look at how similar videos look on TikTok right now: open `https://www.tiktok.com/tag/<topic>` in a browser and take screenshots of the grid, then open 2 or 3 of the strongest videos and look at several moments of each. It works without an account; if a login box offers Skip, use it. Note for yourself: first second, camera and framing, colours, text on screen, pace, length, ending. Then make something that feels at home beside them **and is our own**: never copy a video's story, characters, drawings, wording or sound.
 
 ## Quality bar
 - A new idea, setting, colour world, set of drawings and kind of ending each day. Read `EPISODES.md` first and repeat none of them: YouTube does not pay for near-identical template videos.

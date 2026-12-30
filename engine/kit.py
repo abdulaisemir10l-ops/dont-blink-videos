@@ -9,23 +9,45 @@ rng=np.random.default_rng(3)
 def bp(x,lo,hi):return sosfilt(butter(2,[lo,hi],'band',fs=SR,output='sos'),x)
 def U(s):return np.arange(int(s*SR))/SR
 # ---------- sound ----------
+# name: (voice blend, language, speed factor, pitch, quiet low layer 0..1, room 0..1). Choose per video; see GUIDE.md.
+VOICES={
+ 'whisper_woman':({'af_nicole':1},'en-us',1.155,.97,0,.09),       # close, breathy
+ 'deep_trailer':({'am_onyx':.6,'am_fenrir':.4},'en-us',.98,.87,.2,.10),   # huge, slow
+ 'british_narrator':({'bm_george':.55,'bm_lewis':.45},'en-gb',.98,.93,.10,.07),  # calm, dark
+ 'old_storyteller':({'am_onyx':.5,'bm_lewis':.5},'en-us',.94,.89,.14,.08),  # rough, by the fire
+ 'british_woman':({'bf_emma':.7,'bf_isabella':.3},'en-gb',1.0,.98,0,.06),   # elegant, cold
+ 'warm_woman':({'af_heart':1},'en-us',1.08,1,0,.03),               # friendly, natural
+ 'lively_woman':({'af_bella':.6,'af_sarah':.4},'en-us',1.18,1.02,0,.02),   # quick, upbeat
+ 'hype_guy':({'am_puck':.6,'am_michael':.4},'en-us',1.2,1.0,0,.02),        # quick, playful
+ 'cheeky_brit':({'bm_fable':1},'en-gb',1.14,1.02,0,.02),           # witty
+ 'calm_guy':({'am_michael':1},'en-us',1.04,.97,0,.03),             # neutral, puzzles
+}
 class Audio:
-    """lines: [(scene, text, pause_after, speed)]; speed .78 (slow) to .95. T holds start/end of each line."""
-    def __init__(s,lines,voice='af_nicole',lead=.35):
+    """lines: [(scene, text, pause_after, speed[, voice])]; speed .78 (slow) to 1. A fifth value gives that line another
+        voice (dialogue). voice is a name in VOICES. T holds start/end of each line."""
+    def __init__(s,lines,voice='whisper_woman',lead=.35):
         from kokoro_onnx import Kokoro
         k=Kokoro(HERE+'/tts/full.onnx',HERE+'/tts/voices.bin');pos=lead;s.T=[];P=[]
-        for sc,tx,p,sp in lines:
-            a,_=k.create(tx,voice=voice,speed=1.04*sp/.9,lang='en-us');a=resample_poly(a,2,1)
+        for sc,tx,p,sp,*o in lines:
+            nm=o[0] if o else voice;mixv,lang,sf_,pt,sub,room=VOICES[nm]
+            a,_=k.create(tx,voice=sum(k.get_voice_style(v)*w for v,w in mixv.items()),speed=float(np.clip(sp*sf_,.5,2)),lang=lang);a=resample_poly(a,2,1)
             i=np.where(abs(a)>.008)[0];a=a[max(0,i[0]-900):i[-1]+3000].copy();a[-1200:]*=np.linspace(1,0,1200)
-            P.append((pos,a));s.T.append(dict(scene=sc,text=tx,start=pos,end=pos+len(a)/SR));pos+=len(a)/SR+p*.9
-        s.dur=pos;s.N=N=int(pos*SR);x=np.zeros(N+SR)
-        for t,a in P:i=int(t*SR);x[i:i+len(a)]+=a/np.sqrt((a**2).mean())*.08
-        sf.write('_a.wav',x[:N]*.5,SR);f=.97
-        subprocess.run(f'ffmpeg -y -v error -i _a.wav -af "asetrate={int(SR*f)},aresample={SR},atempo={1/f:.5f},highpass=f=70,equalizer=f=140:t=q:w=1:g=4,equalizer=f=380:t=q:w=1.2:g=-3,equalizer=f=3000:t=q:w=1:g=2,deesser=i=0.4,acompressor=threshold=-26dB:ratio=3.5:attack=6:release=120:makeup=3" -ar {SR} _e.wav',shell=True,check=True)
-        d=sf.read('_e.wav')[0];d=nrm(np.tanh(1.3*nrm(np.pad(d,(0,max(0,N-len(d))))[:N])))
-        n=int(1.8*SR);h=rng.standard_normal((n,2))*np.exp(-np.arange(n)/SR*3.4)[:,None];h[:900]=0
-        h=np.stack([bp(h[:,c],200,4200) for c in(0,1)],1);h/=np.sqrt((h**2).sum(0))
-        s.voice=d[:,None]*.75+np.stack([fftconvolve(d,h[:,c])[:N] for c in(0,1)],1)*.09;s.fx=np.zeros((N,2))
+            P.append((pos,a/np.sqrt((a**2).mean())*.08,nm));s.T.append(dict(scene=sc,text=tx,start=pos,end=pos+len(a)/SR));pos+=len(a)/SR+p*.9
+        s.dur=pos;s.N=N=int(pos*SR);s.voice=np.zeros((N,2));s.fx=np.zeros((N,2))
+        for nm in dict.fromkeys(q[2] for q in P):                     # each voice gets its own processing
+            x=np.zeros(N+SR);_,_,_,pt,sub,room=VOICES[nm]
+            for t,a,m in P:
+                if m==nm:i=int(t*SR);x[i:i+len(a)]+=a
+            def shift(f,af=''):
+                sf.write('_a.wav',x[:N]*.5,SR);subprocess.run(f'ffmpeg -y -v error -i _a.wav -af "asetrate={int(SR*f)},aresample={SR},atempo={1/f:.5f}{af}" -ar {SR} _e.wav',shell=True,check=True)
+                y=sf.read('_e.wav')[0];return np.pad(y,(0,max(0,N-len(y))))[:N]
+            d=nrm(shift(pt))
+            if sub:d=nrm(d+sub*nrm(shift(pt*.6,',lowpass=f=900')))    # low layer
+            sf.write('_a.wav',d*.5,SR);subprocess.run(f'ffmpeg -y -v error -i _a.wav -af "highpass=f=65,equalizer=f=140:t=q:w=1:g=3,equalizer=f=380:t=q:w=1.2:g=-3,equalizer=f=3000:t=q:w=1:g=2,deesser=i=0.4,acompressor=threshold=-26dB:ratio=3.5:attack=6:release=120:makeup=3" -ar {SR} _e.wav',shell=True,check=True)
+            d=sf.read('_e.wav')[0];d=nrm(np.tanh(1.3*nrm(np.pad(d,(0,max(0,N-len(d))))[:N])))
+            n=int(1.8*SR);h=rng.standard_normal((n,2))*np.exp(-np.arange(n)/SR*3.4)[:,None];h[:900]=0
+            h=np.stack([bp(h[:,c],200,4200) for c in(0,1)],1);h/=np.sqrt((h**2).sum(0))
+            s.voice+=d[:,None]*.75+np.stack([fftconvolve(d,h[:,c])[:N] for c in(0,1)],1)*room
     def start(s,i):return s.T[i]['start']
     def end(s,i):return s.T[i]['end']
     def hit(s,at,y,gain,pan=0):
