@@ -15,7 +15,7 @@ General English shorts channel (@dontblinkeveryday). Topics follow what goes vir
 Take only the *format* of a trend. Skip trends that need a song, dance, real person, brand or someone else's footage, and dangerous stunts.
 
 ## Look at TikTok first, every time
-Before writing anything, look at how similar videos look on TikTok right now: open `https://www.tiktok.com/tag/<topic>` in a browser and take screenshots of the grid, then open 2 or 3 of the strongest videos and look at several moments of each. It works without an account; if a login box offers Skip, use it. Note for yourself: first second, camera and framing, colours, text on screen, pace, length, ending. Then make something that feels at home beside them **and is our own**: never copy a video's story, characters, drawings, wording or sound.
+Before writing anything, look at how similar videos look on TikTok right now: open `https://www.tiktok.com/tag/<topic>` for 2 or 3 fitting topics in a browser, wait about 6 seconds and take screenshots of the grid, scrolled once or twice. The grid works without an account. Single video pages ask for a login or a birth date: enter nothing there and go back to the grid. Note for yourself: which pictures catch the eye, framing, colours, text on screen, characters, how titles are worded, what several creators are doing at once. For pace, length and endings, add what current articles say about the format. Then make something that feels at home beside them **and is our own**: never copy a video's story, characters, drawings, wording or sound.
 
 ## Quality bar
 - A new idea, setting, colour world, set of drawings and kind of ending each day. Read `EPISODES.md` first and repeat none of them: YouTube does not pay for near-identical template videos.
