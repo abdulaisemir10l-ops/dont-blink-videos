@@ -1,6 +1,6 @@
 import * as T from './three.module.js';import{TEX as RAW,person,cv,rnd,INK,mix}from'./paint.js';
 const _t={},TEX=Object.fromEntries(Object.keys(RAW).map(k=>[k,(...a)=>_t[k+a]??=RAW[k](...a)]));   // painted once, then reused
-export{T,TEX,person,cv,rnd,INK,mix};export const W=1080,H=1920;const R=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});R.setSize(W,H,false);R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.NoToneMapping;
+export{T,TEX,person,cv,rnd,INK,mix,R};export const W=1080,H=1920;const R=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});R.setSize(W,H,false);R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.NoToneMapping;
 const out_=document.getElementById('o'),g=out_.getContext('2d');out_.width=W;out_.height=H;
 export const tx=(c,x=1,y=1)=>{const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(x,y);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t};
 export const M=(c,x,y,o={})=>new T.MeshLambertMaterial({map:tx(c,x,y),...o}),col=(c,o={})=>new T.MeshLambertMaterial({color:c,...o}),glow=c=>new T.MeshBasicMaterial({color:c}),inkM=new T.MeshBasicMaterial({color:INK,side:T.BackSide});
